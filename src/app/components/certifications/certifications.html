@@ -1,0 +1,30 @@
+<section id="certifications" class="relative py-24 overflow-hidden">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div [appScrollReveal]="0">
+      <h2 class="text-3xl sm:text-4xl font-bold mb-2 t-heading">
+        <span class="gradient-text">Certifications</span>
+      </h2>
+      <div class="section-divider"></div>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6 mt-8">
+      @for (cert of certs; track cert.title; let i = $index) {
+        <div [appScrollReveal]="i * 150">
+          <div class="glass rounded-2xl p-6 sm:p-8 hover:-translate-y-1 transition-transform duration-300 h-full relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-violet-500/10 to-transparent rounded-bl-full"></div>
+            <div class="relative z-10">
+              <div class="flex items-center gap-3 mb-4">
+                <div [class]="'p-3 rounded-xl ' + cert.iconBg">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" [class]="cert.iconColor"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+                </div>
+              </div>
+              <h3 class="text-lg font-bold mb-1 t-heading">{{ cert.title }}</h3>
+              <p [class]="cert.color + ' font-medium text-sm mb-2'">{{ cert.issuer }}</p>
+              <span class="text-xs font-mono px-3 py-1 rounded-full t-badge">{{ cert.date }}</span>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
